@@ -1,0 +1,429 @@
+/* CSS Variables from Telegram Theme */
+:root {
+    --tg-theme-bg-color: var(--tg-theme-bg-color, #ffffff);
+    --tg-theme-text-color: var(--tg-theme-text-color, #000000);
+    --tg-theme-hint-color: var(--tg-theme-hint-color, #999999);
+    --tg-theme-link-color: var(--tg-theme-link-color, #24827b);
+    --tg-theme-button-color: var(--tg-theme-button-color, #24827b);
+    --tg-theme-button-text-color: var(--tg-theme-button-text-color, #ffffff);
+    --tg-theme-secondary-bg-color: var(--tg-theme-secondary-bg-color, #f4f4f4);
+    --tg-theme-section-header-text-color: var(--tg-theme-section-header-text-color, #6d6d6d);
+}
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+}
+
+/* Welcome Section */
+.welcome-section {
+    text-align: center;
+    padding: 24px 0;
+    margin-bottom: 24px;
+}
+
+.welcome-section h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    color: var(--tg-theme-text-color);
+}
+
+.user-info {
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 12px 16px;
+    margin: 16px 0;
+    display: inline-block;
+}
+
+.user-info p {
+    font-size: 14px;
+    color: var(--tg-theme-text-color);
+}
+
+.user-info .user-name {
+    font-weight: 600;
+    color: var(--tg-theme-link-color);
+}
+
+.subtitle {
+    font-size: 14px;
+    color: var(--tg-theme-hint-color);
+    margin-top: 8px;
+}
+
+/* Search Section */
+.search-section {
+    margin-bottom: 24px;
+}
+
+.search-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid var(--tg-theme-hint-color);
+    border-radius: 12px;
+    font-size: 16px;
+    background-color: var(--tg-theme-bg-color);
+    color: var(--tg-theme-text-color);
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.search-input:focus {
+    border-color: var(--tg-theme-button-color);
+}
+
+.search-input::placeholder {
+    color: var(--tg-theme-hint-color);
+}
+
+.search-btn {
+    padding: 12px 24px;
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 100px;
+    transition: opacity 0.2s ease, transform 0.1s ease;
+}
+
+.search-btn:hover {
+    opacity: 0.9;
+}
+
+.search-btn:active {
+    transform: scale(0.98);
+}
+
+.search-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-text {
+    display: inline-block;
+}
+
+.spinner {
+    display: none;
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 8px;
+}
+
+.search-btn.loading .btn-text {
+    display: none;
+}
+
+.search-btn.loading .spinner {
+    display: inline-block;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Search Type Toggle */
+.search-type-toggle {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+}
+
+.type-btn {
+    flex: 1;
+    padding: 10px 16px;
+    background-color: var(--tg-theme-secondary-bg-color);
+    color: var(--tg-theme-text-color);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.type-btn.active {
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+}
+
+.type-btn:hover:not(.active) {
+    border-color: var(--tg-theme-button-color);
+}
+
+/* Results Section */
+.results-section {
+    margin-top: 24px;
+}
+
+.results-section h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: var(--tg-theme-text-color);
+}
+
+.results-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Result Card */
+.result-card {
+    background-color: var(--tg-theme-secondary-bg-color);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.card-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.card-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--tg-theme-button-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--tg-theme-button-text-color);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.card-name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--tg-theme-text-color);
+}
+
+.card-symbol {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color);
+    text-transform: uppercase;
+}
+
+.card-price {
+    text-align: right;
+}
+
+.price-value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tg-theme-text-color);
+}
+
+.price-change {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 4px;
+}
+
+.price-change.positive {
+    color: #2ecc71;
+}
+
+.price-change.negative {
+    color: #e74c3c;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--tg-theme-hint-color);
+    opacity: 0.6;
+}
+
+.card-market {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color);
+}
+
+.card-updated {
+    font-size: 12px;
+    color: var(--tg-theme-hint-color);
+}
+
+/* Error Section */
+.error-section {
+    margin-top: 24px;
+}
+
+.error-message {
+    background-color: #fee;
+    border: 1px solid #fcc;
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+}
+
+.error-icon {
+    font-size: 32px;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.error-message p {
+    color: #c00;
+    font-size: 14px;
+}
+
+/* Close Button */
+.close-btn {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: var(--tg-theme-button-color);
+    color: var(--tg-theme-button-text-color);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    z-index: 1000;
+}
+
+.close-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+.close-btn:active {
+    transform: scale(0.95);
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 32px 16px;
+    color: var(--tg-theme-hint-color);
+}
+
+.empty-state-icon {
+    font-size: 48px;
+    margin-bottom: 16px;
+    opacity: 0.5;
+}
+
+.empty-state p {
+    font-size: 14px;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+
+    .welcome-section h1 {
+        font-size: 24px;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .search-btn {
+        width: 100%;
+    }
+
+    .type-btn {
+        padding: 8px 12px;
+        font-size: 13px;
+    }
+
+    .result-card {
+        padding: 12px;
+    }
+
+    .card-icon {
+        width: 28px;
+        height: 28px;
+        font-size: 12px;
+    }
+
+    .card-name {
+        font-size: 15px;
+    }
+
+    .price-value {
+        font-size: 16px;
+    }
+
+    .close-btn {
+        bottom: 16px;
+        right: 16px;
+        width: 48px;
+        height: 48px;
+    }
+}
+
+/* Dark theme adjustments (handled by Telegram theme variables) */
+@media (prefers-color-scheme: dark) {
+    /* Telegram SDK handles dark theme automatically via CSS variables */
+}
